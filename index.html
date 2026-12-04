@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly Role-Based Time Management &amp; Relationship Effectiveness Simulator | LUMS–GIZ DfS KPK</title>
+<style>
+:root{--ink:#142033;--mute:#5b677a;--line:#dbe1ea;--bg:#f4f6f9;--card:#fff;--brand:#0f3d6e;--accent:#b4232a;--ok:#1d7a4c;--warn:#a35c00}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 Inter,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--brand);color:#fff;padding:20px 16px;border-bottom:4px solid var(--accent)}
+header div,main{max-width:1100px;margin:0 auto}
+h1{font-size:21px;margin:0 0 4px}
+header p{margin:0;opacity:.85;font-size:13px}
+main{padding:16px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+h2{font-size:17px;margin:0 0 4px;color:var(--brand)}
+.hint{color:var(--mute);margin:0 0 12px;font-size:13px}
+label{display:block;font-size:12px;font-weight:600;color:var(--mute)}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;margin-top:3px}
+button{font:inherit;font-weight:600;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:6px;padding:7px 12px}
+button:focus-visible,input:focus-visible,select:focus-visible,td:focus-visible{outline:3px solid #6aa5e8}
+button.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+.row{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.role{border:1px solid var(--line);border-left:6px solid var(--c);border-radius:8px;padding:12px;margin-top:10px}
+.role-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.brush{display:flex;align-items:center;gap:6px;border-width:2px}
+.brush i{width:13px;height:13px;border-radius:3px;background:var(--c)}
+.brush[aria-pressed=true]{border-color:var(--ink);background:#eef2f8}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+.grid{table-layout:fixed;min-width:640px;user-select:none}
+.grid th,.grid td{border:1px solid var(--line);height:28px;text-align:center;font-size:11px;overflow:hidden;white-space:nowrap}
+.grid th{background:#eef2f8}
+.grid th:first-child{width:56px}
+.grid td{cursor:pointer;color:#fff;font-weight:600}
+.sum th,.sum td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;font-size:13px}
+.stats{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:12px}
+.stat{background:#eef2f8;border-radius:8px;padding:10px}
+.stat b{display:block;font-size:22px}
+.flags li{margin-bottom:5px}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.empty{color:var(--mute);font-style:italic}
+@media(max-width:600px){input,select,textarea{font-size:16px}}
+[hidden]{display:none!important}
+.tabs{display:flex;gap:6px;margin-bottom:16px;border-bottom:2px solid var(--brand)}
+.tabs button{border-radius:8px 8px 0 0;border-bottom:0}
+.tabs button[aria-selected=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.box{background:#eef2f8;border-radius:6px;padding:7px 9px;margin-top:3px;font-size:14px;font-weight:400;color:var(--ink)}
+.grid.sample{min-width:860px}
+.grid.sample th,.grid.sample td{white-space:normal;height:40px;padding:3px;line-height:1.25;cursor:default}
+.grid.sample td{font-weight:400}
+.grid.sample td b{display:block;font-size:10px;text-transform:uppercase}
+@media print{.grid.sample th,.grid.sample td{height:auto;font-size:9px;padding:1px 2px}.grid.sample td b{display:inline;font-size:8px;margin-right:3px}}
+@media print{
+  @page{size:A4 landscape;margin:10mm}
+  body{background:#fff;font-size:12px}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .noprint{display:none!important}
+  section{border:0;padding:0}
+  .role,tr{break-inside:avoid}
+  .grid th,.grid td{height:19px}
+}
+</style>
+</head>
+<body>
+<header><div>
+  <h1>Weekly Role-Based Time Management &amp; Relationship Effectiveness Simulator</h1>
+  <p>LUMS–GIZ DfS Workshop KPK · Round 2 · 4–5 December 2026 · Personal / Professional Time Management</p>
+</div></header>
+<main>
+<div class="tabs noprint" role="tablist">
+  <button role="tab" id="tab-mine" aria-controls="mine" aria-selected="true">My weekly plan</button>
+  <button role="tab" id="tab-sample" aria-controls="sample" aria-selected="false">Sample filled form</button>
+</div>
+<div id="mine" role="tabpanel" aria-labelledby="tab-mine">
+
+<section>
+  <h2>1. Participant</h2>
+  <p class="hint">Your entries save automatically in this browser on this device. Nothing is sent anywhere.</p>
+  <div class="row">
+    <label>Name<input data-p="name"></label>
+    <label>Designation<input data-p="designation"></label>
+    <label>Company<input data-p="company"></label>
+    <label>Week starting<input type="date" data-p="week"></label>
+  </div>
+</section>
+
+<section>
+  <h2>2. Roles, goals and relationships</h2>
+  <p class="hint">Add the roles that matter this week. For each, set a goal, the hours it needs, and one relationship to strengthen.</p>
+  <div class="chips noprint" id="chips"></div>
+  <div class="row noprint" style="margin-top:10px;max-width:520px">
+    <input id="custom" placeholder="Another role…" aria-label="Another role" maxlength="30">
+    <button id="addCustom">Add role</button>
+  </div>
+  <div id="roles"></div>
+</section>
+
+<section>
+  <h2>3. Weekly schedule (0600–2200)</h2>
+  <p class="hint noprint">Pick a role below, then click a slot (or drag with a mouse) to book one hour. Click a booked slot with the same role to clear it, or choose another role to overwrite it. Use “Eraser” to clear any slots. Schedule your most important goals first.</p>
+  <div class="chips noprint" id="brushes" style="margin-bottom:10px"></div>
+  <div class="actions noprint" style="margin-bottom:10px">
+    <button class="brush" id="eraser" style="--c:#fff" aria-pressed="false"><i style="border:1px solid var(--ink)"></i>Eraser</button>
+    <button id="clearGrid">Clear whole schedule</button>
+    <button id="undoClear" hidden>Undo clear</button>
+  </div>
+  <div class="scroll"><table class="grid" id="grid"></table></div>
+</section>
+
+<section>
+  <h2>4. Balance and effectiveness check</h2>
+  <div class="stats" id="stats"></div>
+  <div class="scroll"><table class="sum" id="sum"></table></div>
+  <h2 style="margin-top:14px">What needs attention</h2>
+  <ul class="flags" id="flags"></ul>
+</section>
+
+<section>
+  <h2>5. Reflection</h2>
+  <div class="row">
+    <label>Which role have I been neglecting, and why?<textarea rows="3" data-p="r1"></textarea></label>
+    <label>What will I stop, delegate or reschedule?<textarea rows="3" data-p="r2"></textarea></label>
+    <label>My one commitment for this week<textarea rows="3" data-p="r3"></textarea></label>
+  </div>
+</section>
+
+<div class="actions noprint">
+  <button class="primary" id="print">Print / save as PDF</button>
+  <button id="csv">Download schedule (CSV)</button>
+  <button id="reset">Clear and start over</button>
+</div>
+</div>
+
+<div id="sample" role="tabpanel" aria-labelledby="tab-sample" hidden>
+  <section>
+    <h2>Sample filled form: a week close to work-life balance</h2>
+    <p class="hint">The person and details below are fictional and for illustration only. Your own roles, goals and timings will differ. This tab is read-only and does not change your plan.</p>
+    <div class="row" id="s-person"></div>
+  </section>
+  <section><h2>Roles, goals and relationships</h2><div id="s-roles"></div></section>
+  <section><h2>Weekly schedule (0600–2200)</h2><div class="scroll"><table class="grid sample" id="s-grid"></table></div></section>
+  <section>
+    <h2>Balance and effectiveness check</h2>
+    <div class="stats" id="s-stats"></div>
+    <div class="scroll"><table class="sum" id="s-sum"></table></div>
+    <h2 style="margin-top:14px">What makes this week work, and what still needs attention</h2>
+    <ul class="flags">
+      <li>The most important goals have fixed slots, such as morning exercise, children’s study time and the weekly team review.</li>
+      <li>Office work is mostly contained between 0900 and 1700 on weekdays.</li>
+      <li>Unbooked “buffer” slots absorb delays, guests and urgent calls.</li>
+      <li>The Student goal is still 1 hour short. The balance is close, not perfect.</li>
+      <li>The relationship with the friend is rated weak (2/5), so a specific time is booked to repair it.</li>
+    </ul>
+  </section>
+  <section><h2>Reflection</h2><div class="row" id="s-reflect"></div></section>
+  <div class="actions noprint">
+    <button class="primary" id="s-print">Print / save sample as PDF</button>
+    <button id="s-back">Go to my weekly plan</button>
+  </div>
+</div>
+</main>
+
+<script>
+const PRESETS=[["Self","Personal"],["Father","Personal"],["Mother","Personal"],["Spouse","Personal"],["Son","Personal"],["Daughter","Personal"],["Student","Personal"],["Cousin","Personal"],["Friend","Personal"],["Officer","Professional"],["Sub-Ordinate","Professional"],["Colleague","Professional"],["Networking","Professional"]];
+const COLORS=["#1f6fb2","#b4232a","#1d7a4c","#7a4ba8","#a35c00","#0f7c86","#a83271","#4c5a70","#6b7a1c","#3949ab","#8d4a32","#00695c"];
+const DAYS=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+const HOURS=Array.from({length:17},(_,i)=>i+6);
+const QUAD=["Important, not urgent","Important and urgent","Urgent, less important","Neither"];
+const KEY="dfs-time-sim-v1";
+const blank=()=>({p:{},roles:[],slots:{},next:1,brush:null});
+let S=blank();
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.roles)S=v}catch(e){}
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const byId=id=>S.roles.find(r=>r.id===id);
+const booked=id=>Object.values(S.slots).filter(v=>v===id).length;
+
+function addRole(name,type){
+  name=name.trim(); if(!name)return;
+  const used=S.roles.map(r=>r.color);
+  const r={id:S.next++,name,type,color:COLORS.find(c=>!used.includes(c))||COLORS[S.next%COLORS.length],goal:"",hours:"",quad:0,person:"",rating:"",action:""};
+  S.roles.push(r); S.brush=r.id; renderAll();
+}
+const opts=(list,sel)=>list.map(([v,t])=>`<option value="${v}"${String(v)===String(sel)?" selected":""}>${t}</option>`).join("");
+
+function renderRoles(){
+  $("#chips").innerHTML=PRESETS.filter(([n])=>!S.roles.some(r=>r.name===n)).map(([n,t])=>`<button data-add="${n}" data-type="${t}">+ ${n}</button>`).join("");
+  $("#roles").innerHTML=S.roles.map(r=>`
+  <div class="role" style="--c:${r.color}" data-id="${r.id}">
+    <div class="role-top"><strong>${esc(r.name)}</strong><button class="noprint" data-del aria-label="Remove ${esc(r.name)}">Remove</button></div>
+    <div class="row">
+      <label>Type<select data-f="type">${opts([["Personal","Personal"],["Professional","Professional"]],r.type)}</select></label>
+      <label>Goal this week<input data-f="goal" value="${esc(r.goal)}"></label>
+      <label>Hours needed<input type="number" min="0" max="119" data-f="hours" value="${esc(r.hours)}"></label>
+      <label>Priority<select data-f="quad">${opts(QUAD.map((q,i)=>[i,q]),r.quad)}</select></label>
+      <label>Key relationship<input data-f="person" placeholder="Person or group" value="${esc(r.person)}"></label>
+      <label>Relationship strength now<select data-f="rating">${opts([["","Not rated"],[1,"1 – Strained"],[2,"2 – Weak"],[3,"3 – Fair"],[4,"4 – Good"],[5,"5 – Excellent"]],r.rating)}</select></label>
+      <label>One action to strengthen it<input data-f="action" value="${esc(r.action)}"></label>
+    </div>
+  </div>`).join("")||'<p class="empty">No roles yet. Add at least one above.</p>';
+}
+function renderBrushes(){
+  $("#brushes").innerHTML=S.roles.map(r=>`<button class="brush" style="--c:${r.color}" data-brush="${r.id}" aria-pressed="${S.brush===r.id}"><i></i>${esc(r.name)}</button>`).join("")||'<span class="empty">Add a role in step 2 first.</span>';
+  $("#eraser").setAttribute("aria-pressed",S.brush==="erase");
+}
+function paintCell(td){
+  const r=byId(S.slots[td.dataset.k]);
+  td.style.background=r?r.color:"";
+  td.textContent=r?r.name:"";
+  td.setAttribute("aria-label",td.dataset.l+": "+(r?r.name:"free"));
+}
+function renderGrid(){
+  $("#grid").innerHTML=`<thead><tr><th>Time</th>${DAYS.map(d=>`<th>${d.slice(0,3)}</th>`).join("")}</tr></thead><tbody>`+
+    HOURS.map(h=>{const t=String(h).padStart(2,"0")+"00";return `<tr><th>${t}</th>${DAYS.map((d,i)=>`<td tabindex="0" data-k="${i}-${h}" data-l="${d} ${t}"></td>`).join("")}</tr>`}).join("")+"</tbody>";
+  document.querySelectorAll("#grid td").forEach(paintCell);
+}
+function renderSummary(){
+  const total=DAYS.length*HOURS.length, used=Object.keys(S.slots).length;
+  const sumType=t=>S.roles.filter(r=>r.type===t).reduce((a,r)=>a+booked(r.id),0);
+  const needed=S.roles.reduce((a,r)=>a+(+r.hours||0),0);
+  const q2=S.roles.filter(r=>+r.quad===0).reduce((a,r)=>a+booked(r.id),0);
+  $("#stats").innerHTML=[["Hours booked",`${used} / ${total}`],["Hours needed",needed],["Personal",sumType("Personal")+" h"],["Professional",sumType("Professional")+" h"],["Important, not urgent",(used?Math.round(q2/used*100):0)+"%"]]
+    .map(([k,v])=>`<div class="stat">${k}<b>${v}</b></div>`).join("");
+  $("#sum").innerHTML="<thead><tr><th>Role</th><th>Goal</th><th>Needed</th><th>Booked</th><th>Status</th></tr></thead><tbody>"+
+    S.roles.map(r=>{const b=booked(r.id),n=+r.hours||0;
+      const s=!n?["Set hours needed","var(--mute)"]:b>=n?["Covered","var(--ok)"]:[`Short by ${n-b} h`,"var(--warn)"];
+      return `<tr><td><strong>${esc(r.name)}</strong></td><td>${esc(r.goal)||"—"}</td><td>${n||"—"}</td><td>${b}</td><td style="color:${s[1]};font-weight:600">${s[0]}</td></tr>`}).join("")+"</tbody>";
+  const f=[];
+  if(!S.roles.length)f.push("Add your roles to begin.");
+  else{
+    if(!S.roles.some(r=>r.name==="Self"))f.push("There is no “Self” role. Consider time for health, rest and learning.");
+    else if(!S.roles.some(r=>r.name==="Self"&&booked(r.id)))f.push("No time is booked for yourself yet.");
+    S.roles.forEach(r=>{
+      const n=esc(r.name),b=booked(r.id);
+      if(!r.goal.trim())f.push(`${n}: no goal set.`);
+      else if(!b)f.push(`${n}: has a goal but no time booked.`);
+      if(r.rating&&+r.rating<=2)f.push(`${n}: relationship ${r.person?"with "+esc(r.person)+" ":""}is rated ${r.rating}/5.${r.action.trim()?(b?"":" Book time for your action."):" Write one action to strengthen it."}`);
+    });
+    if(needed>total)f.push(`Goals need ${needed} h but the grid has ${total} h. Reduce or delegate.`);
+    if(used>total*.85)f.push("Over 85% of the week is booked. Leave room for the unexpected.");
+  }
+  $("#flags").innerHTML=(f.length?f:["Every goal has time booked and no relationship is rated weak without a plan."]).map(x=>`<li>${x}</li>`).join("");
+}
+function renderPerson(){
+  document.querySelectorAll("[data-p]").forEach(e=>e.value=S.p[e.dataset.p]||"");
+}
+function renderAll(){renderRoles();renderBrushes();renderGrid();renderSummary();save()}
+
+document.querySelectorAll("[data-p]").forEach(e=>e.oninput=()=>{S.p[e.dataset.p]=e.value;save()});
+
+$("#chips").onclick=e=>{const b=e.target.closest("[data-add]");if(b)addRole(b.dataset.add,b.dataset.type)};
+const custom=()=>{const v=$("#custom").value;$("#custom").value="";addRole(v,"Personal")};
+$("#addCustom").onclick=custom;
+$("#custom").onkeydown=e=>{if(e.key==="Enter")custom()};
+$("#roles").addEventListener("input",e=>{const f=e.target.dataset.f;if(!f)return;byId(+e.target.closest(".role").dataset.id)[f]=e.target.value;renderSummary();save()});
+$("#roles").onclick=e=>{
+  if(!e.target.closest("[data-del]"))return;
+  const id=+e.target.closest(".role").dataset.id;
+  if(!confirm(`Remove "${byId(id).name}" and its booked hours?`))return;
+  forgetUndo();
+  S.roles=S.roles.filter(r=>r.id!==id);
+  for(const k in S.slots)if(S.slots[k]===id)delete S.slots[k];
+  if(S.brush===id)S.brush=S.roles[0]?.id??null;
+  renderAll();
+};
+$("#brushes").onclick=e=>{const b=e.target.closest("[data-brush]");if(b){S.brush=+b.dataset.brush;renderBrushes();save()}};
+
+let drag=null;
+function apply(td){
+  if(drag)S.slots[td.dataset.k]=S.brush;else delete S.slots[td.dataset.k];
+  paintCell(td);renderSummary();save();
+}
+function toggle(td){
+  const erase=S.brush==="erase";
+  if(!erase&&!byId(S.brush)){alert("Add a role in step 2, then select it above the grid.");return false}
+  forgetUndo();
+  drag=!erase&&S.slots[td.dataset.k]!==S.brush;apply(td);return true;
+}
+let cleared=null;
+function forgetUndo(){cleared=null;$("#undoClear").hidden=true}
+$("#eraser").onclick=()=>{S.brush=S.brush==="erase"?S.roles[0]?.id??null:"erase";renderBrushes();save()};
+$("#clearGrid").onclick=()=>{
+  if(!Object.keys(S.slots).length){alert("The schedule is already empty.");return}
+  if(!confirm("Clear all booked hours? Your roles and goals will be kept."))return;
+  cleared=S.slots;S.slots={};$("#undoClear").hidden=false;renderGrid();renderSummary();save();
+};
+$("#undoClear").onclick=()=>{if(!cleared)return;S.slots=cleared;forgetUndo();renderGrid();renderSummary();save()};
+let mouse=false,down=false;
+const grid=$("#grid");
+grid.addEventListener("pointerdown",e=>{mouse=e.pointerType==="mouse"});
+grid.addEventListener("mousedown",e=>{const td=e.target.closest("td");if(td&&mouse&&e.button===0){e.preventDefault();down=toggle(td)}});
+grid.addEventListener("mouseover",e=>{const td=e.target.closest("td");if(td&&down)apply(td)});
+grid.addEventListener("click",e=>{const td=e.target.closest("td");if(td&&!mouse)toggle(td)});
+grid.addEventListener("keydown",e=>{const td=e.target.closest("td");if(td&&(e.key==="Enter"||e.key===" ")){e.preventDefault();toggle(td)}});
+addEventListener("mouseup",()=>down=false);
+
+$("#print").onclick=()=>print();
+$("#csv").onclick=()=>{
+  const q=v=>{v=String(v??"");if(/^[=+\-@]/.test(v))v="'"+v;return `"${v.replace(/"/g,'""')}"`};
+  const rows=[["Name",S.p.name],["Company",S.p.company],["Week starting",S.p.week],[],["Role","Type","Goal","Hours needed","Hours booked","Priority","Key relationship","Strength","Action"],
+    ...S.roles.map(r=>[r.name,r.type,r.goal,r.hours,booked(r.id),QUAD[r.quad],r.person,r.rating,r.action]),[],["Time",...DAYS],
+    ...HOURS.map(h=>[String(h).padStart(2,"0")+"00",...DAYS.map((d,i)=>byId(S.slots[`${i}-${h}`])?.name||"")])];
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob(["﻿"+rows.map(r=>r.map(q).join(",")).join("\r\n")],{type:"text/csv"}));
+  a.download=`weekly-plan-${(S.p.name||"participant").replace(/\W+/g,"-")}.csv`;
+  a.click();
+};
+$("#reset").onclick=()=>{if(confirm("Clear all entries on this device?")){S=blank();forgetUndo();renderPerson();renderAll()}};
+renderPerson();renderAll();
+
+/* Sample tab: fictional, read-only example */
+// code: [role, type, goal, priority, key relationship, strength, action, hours still short]
+const SR={
+S:["Self","Personal","Exercise 5 days, daily prayer and reflection, proper rest",0,"Myself (health and peace of mind)",4,"30-minute walk each morning, phone away",0],
+P:["Spouse","Personal","Unhurried time together and shared planning",0,"My spouse",4,"Tea together without screens; Saturday outing",0],
+F:["Father","Personal","Support children’s studies and play with them",0,"My two children",3,"Homework time on weekdays; Sunday park visit",0],
+N:["Son","Personal","Care for my parents’ health and company",0,"My parents",4,"Evening sitting; take them to the check-up",0],
+O:["Officer","Professional","Finalise the HR plan and clear priority files",1,"My Director",4,"Short Monday briefing and Friday progress note",0],
+M:["Sub-Ordinate","Professional","Coach two team members and review team targets",0,"My team",3,"One-to-one meetings and public appreciation",0],
+C:["Colleague","Professional","Close the pending joint task with Finance",1,"Finance Manager",3,"Meet early to agree on timelines",0],
+W:["Networking","Professional","Attend one industry forum and follow up",2,"Chamber of Commerce contacts",3,"Send follow-up messages within two days",0],
+L:["Student","Personal","Complete an online leadership module",0,"Course instructor and study partner",3,"Share one lesson learned with study partner",1],
+R:["Friend","Personal","Reconnect with an old friend",0,"University friend",2,"Phone call midweek and dinner on Saturday",0]};
+const WALK="S:Fajr prayer, walk",BF="P:Breakfast and day plan",DRIVE="F:School drop, chat on the way",LUNCH="S:Zuhr prayer and lunch";
+const SW=[
+[WALK,"S:Exercise, get ready",BF,"O:Director briefing","O:HR plan drafting","O:HR plan drafting","M:Weekly team review",LUNCH,"O:Priority files","C:Finance task meeting","O:Email and approvals","F:Return home, play with children","F:Homework help","N:Tea with parents","P:Family dinner","L:Online module","B:Buffer, early night"],
+[WALK,"S:Reading, get ready",DRIVE,"O:HR plan drafting","O:Recruitment interviews","O:Recruitment interviews","M:One-to-one coaching",LUNCH,"M:Team follow-ups","O:Priority files","O:Email and approvals","B:Commute and errands","S:Asr prayer, gym","F:Homework help","P:Family dinner","P:Tea together, no screens","B:Buffer, early night"],
+[WALK,"S:Exercise, get ready",BF,"C:Finance coordination","O:Policy review","O:Policy review","O:Staff grievances",LUNCH,"M:Team training","M:Team training","O:Email and approvals","F:Return home, play with children","F:Homework help","N:Parents’ medical check-up","P:Family dinner","R:Phone call with old friend","L:Online module"],
+[WALK,"S:Reading, get ready",DRIVE,"O:HR plan finalisation","O:HR plan finalisation","M:One-to-one coaching","C:Cross-department meeting",LUNCH,"O:Priority files","W:Follow-up calls with contacts","O:Email and approvals","B:Commute and errands","S:Asr prayer, walk","F:Story and study time","P:Family dinner","L:Online module","S:Reflection and sleep"],
+[WALK,"S:Exercise, get ready",BF,"O:Progress note to Director","M:Team targets check","O:Pending approvals","C:Close Finance task","S:Jumma prayer and lunch","O:Plan next week","M:Appreciate team wins","B:Wrap up, leave on time","F:Children’s outdoor games","N:Visit relatives with parents","N:Visit relatives with parents","P:Family dinner","P:Movie with family","B:Buffer, free time"],
+["S:Fajr prayer, rest","S:Long walk","P:Relaxed family breakfast","F:Children’s activities","F:Children’s activities","L:Online module","P:Household shopping together",LUNCH,"S:Rest and nap","W:Industry forum","W:Industry forum","B:Travel back","S:Asr prayer, hobby","P:Outing with spouse","R:Dinner with old friend","R:Dinner with old friend","B:Buffer, free time"],
+["S:Fajr prayer, rest","S:Gardening","P:Family breakfast","N:Help parents at home","N:Lunch preparation with family","F:Park visit with children","F:Park visit with children",LUNCH,"S:Rest and nap","B:Free for guests","L:Module assignment","B:Free time","S:Asr prayer, walk","P:Plan the coming week","N:Dinner with parents","F:Prepare children for school","S:Reflection and early sleep"]];
+const sCount=k=>SW.flat().filter(c=>c[0]===k).length;
+const sColor=k=>COLORS[Object.keys(SR).indexOf(k)]||"#e4e8ee";
+const box=([k,v])=>`<label>${k}<div class="box">${v}</div></label>`;
+const RATE={2:"2 – Weak",3:"3 – Fair",4:"4 – Good"};
+$("#s-person").innerHTML=[["Name","Ahmed Khan (fictional)"],["Designation","Manager HR"],["Company","Sample Industries"],["Week starting","Monday, 7 December 2026"]].map(box).join("");
+$("#s-roles").innerHTML=Object.entries(SR).map(([k,[n,type,goal,quad,person,rating,action,short]])=>
+  `<div class="role" style="--c:${sColor(k)}"><div class="role-top"><strong>${n}</strong></div><div class="row">${[["Type",type],["Goal this week",goal],["Hours needed",sCount(k)+short],["Priority",QUAD[quad]],["Key relationship",person],["Relationship strength now",RATE[rating]],["One action to strengthen it",action]].map(box).join("")}</div></div>`).join("");
+$("#s-grid").innerHTML=`<thead><tr><th>Time</th>${DAYS.map(d=>`<th>${d}</th>`).join("")}</tr></thead><tbody>`+
+  HOURS.map((h,j)=>`<tr><th>${String(h).padStart(2,"0")}00</th>${SW.map(day=>{const k=day[j][0],r=SR[k];return `<td style="background:${sColor(k)};color:${r?"#fff":"var(--ink)"}"><b>${r?r[0]:"Buffer"}</b>${day[j].slice(2)}</td>`}).join("")}</tr>`).join("")+"</tbody>";
+const sType=t=>Object.keys(SR).filter(k=>SR[k][1]===t).reduce((a,k)=>a+sCount(k),0);
+const sUsed=SW.flat().length-sCount("B");
+const sQ2=Object.keys(SR).filter(k=>SR[k][3]===0).reduce((a,k)=>a+sCount(k),0);
+$("#s-stats").innerHTML=[["Hours booked",`${sUsed} / 119`],["Buffer hours",sCount("B")],["Personal",sType("Personal")+" h"],["Professional",sType("Professional")+" h"],["Important, not urgent",Math.round(sQ2/sUsed*100)+"%"]]
+  .map(([k,v])=>`<div class="stat">${k}<b>${v}</b></div>`).join("");
+$("#s-sum").innerHTML="<thead><tr><th>Role</th><th>Goal</th><th>Needed</th><th>Booked</th><th>Status</th></tr></thead><tbody>"+
+  Object.entries(SR).map(([k,r])=>`<tr><td><strong>${r[0]}</strong></td><td>${r[2]}</td><td>${sCount(k)+r[7]}</td><td>${sCount(k)}</td><td style="font-weight:600;color:var(${r[7]?"--warn":"--ok"})">${r[7]?`Short by ${r[7]} h`:"Covered"}</td></tr>`).join("")+"</tbody>";
+$("#s-reflect").innerHTML=[["Which role have I been neglecting, and why?","Friend. Work and family filled the evenings, so I let calls slide for months."],["What will I stop, delegate or reschedule?","Stop checking email after dinner. Delegate routine approvals to my deputy."],["My one commitment for this week","Leave office on time and give my children one fully attentive hour each weekday."]].map(box).join("");
+
+function showTab(name){
+  ["mine","sample"].forEach(n=>{$("#"+n).hidden=n!==name;$("#tab-"+n).setAttribute("aria-selected",n===name)});
+  scrollTo(0,0);
+}
+$("#tab-mine").onclick=$("#s-back").onclick=()=>showTab("mine");
+$("#tab-sample").onclick=()=>showTab("sample");
+$("#s-print").onclick=()=>print();
+</script>
+</body>
+</html>
