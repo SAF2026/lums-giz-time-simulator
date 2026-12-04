@@ -80,6 +80,7 @@ table{border-collapse:collapse;width:100%}
   <h2>1. Participant</h2>
   <p class="hint">Your entries save automatically in this browser on this device. Nothing is sent anywhere.</p>
   <div class="row">
+    <label>Select your name<select id="who"></select></label>
     <label>Name<input data-p="name"></label>
     <label>Designation<input data-p="designation"></label>
     <label>Company<input data-p="company"></label>
@@ -164,6 +165,17 @@ table{border-collapse:collapse;width:100%}
 </main>
 
 <script>
+const PEOPLE=[
+["Zubair Khan","Director","Alpha Pipes"],["Muhammad Saqib","Director","Alpha Pipes"],["Shafqat Khan","Factory Manager","Alpha Pipes"],
+["Malik Mohsin Ali","HOD / Manager HR","KPEZDMC"],["Sehrish Ali","HR Officer","KPEZDMC"],["Rafa Mushtaq","HR Officer","KPEZDMC"],
+["Nouman Nadeem","Zone Operations Coordinator – South and Central","KPEZDMC"],["Ammad Ahmad","CEO / Head of HR","Shad Industries"],
+["Muhammad Harris Durrani","General Manager","Shad Industries"],["Dr Amir Saeed","CEO","K2X"],["Bilal Wahab","HR Officer","K2X"],
+["Sajjad Zaheer","CEO","Supreme Art (Pvt.) Ltd."],["Obaid Ullah Khan","Head of HR","Supreme Art (Pvt.) Ltd."],
+["Sikandar Murad","Head of HR","Fedro Pharmaceuticals"],["Yasir Saleem","Manager Marketing","Fedro Pharmaceuticals"],
+["Khalid Farooq Malik","Director","Malik and Associates"],["Hassan Javed","HR Officer","Shakir Associates"],
+["Muhammad Umair","Taxation Officer (Additional charge – HR)","Malik and Associates / Shakir Associates"],
+["Shakir Shahzad","Director","Makkah Group"],["Atif Shahzad","CEO","Makkah Group"],["Saad Baig","HR and Legal Executive","TransPeshawar"],
+["Sarah Afridi","Executive – People Life Cycle","PTCL"],["Imran Ifridi","HR Consultant","Al Jasmin"],["Anwar Tariq","General Manager","Lucky Cement Peshawar"]];
 const PRESETS=[["Self","Personal"],["Father","Personal"],["Mother","Personal"],["Spouse","Personal"],["Son","Personal"],["Daughter","Personal"],["Student","Personal"],["Cousin","Personal"],["Friend","Personal"],["Officer","Professional"],["Sub-Ordinate","Professional"],["Colleague","Professional"],["Networking","Professional"]];
 const COLORS=["#1f6fb2","#b4232a","#1d7a4c","#7a4ba8","#a35c00","#0f7c86","#a83271","#4c5a70","#6b7a1c","#3949ab","#8d4a32","#00695c"];
 const DAYS=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
@@ -248,9 +260,13 @@ function renderSummary(){
 }
 function renderPerson(){
   document.querySelectorAll("[data-p]").forEach(e=>e.value=S.p[e.dataset.p]||"");
+  const i=PEOPLE.findIndex(p=>p[0]===S.p.name);
+  $("#who").value=i<0?"":i;
 }
 function renderAll(){renderRoles();renderBrushes();renderGrid();renderSummary();save()}
 
+$("#who").innerHTML='<option value="">Not listed – type below</option>'+PEOPLE.map((p,i)=>[p,i]).sort((a,b)=>a[0][0].localeCompare(b[0][0])).map(([p,i])=>`<option value="${i}">${esc(p[0])} (${esc(p[2])})</option>`).join("");
+$("#who").onchange=e=>{const p=PEOPLE[e.target.value];if(e.target.value==="")return;Object.assign(S.p,{name:p[0],designation:p[1],company:p[2]});renderPerson();save()};
 document.querySelectorAll("[data-p]").forEach(e=>e.oninput=()=>{S.p[e.dataset.p]=e.value;save()});
 
 $("#chips").onclick=e=>{const b=e.target.closest("[data-add]");if(b)addRole(b.dataset.add,b.dataset.type)};
